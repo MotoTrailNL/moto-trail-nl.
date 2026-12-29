@@ -2,59 +2,21 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Moto Trail NL">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icon-192.png">
-<link rel="stylesheet" href="./styles.css">
-<link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet">
+<meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Moto Trail NL">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icon-192.png"><link rel="stylesheet" href="./styles.css"><link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet">
 <title>Moto Trail Nuevo León</title>
 </head>
 <body>
-<header class="top"><div class="brand"><div class="mark">MT<span>NL</span></div><div><b>MOTO TRAIL</b><small>NUEVO LEÓN</small></div></div><span class="status">BETA · v0.6</span></header>
+<header class="top"><div class="brand"><div class="mark">MT<span>NL</span></div><div><b>MOTO TRAIL</b><small>NUEVO LEÓN</small></div></div><span class="status">BETA · v0.7</span></header>
 <main>
-<section id="home" class="view active">
-  <div class="hero"><p class="eyebrow">RODAMOS JUNTOS</p><h1>Explora Nuevo León.<br><em>Conquista la ruta.</em></h1><p>Tu comunidad, tus recorridos y tus próximos destinos.</p><button class="primary" data-go="routes">EXPLORAR RUTAS <span>→</span></button></div>
-  <div class="stats"><div><b id="kmStat">0.0</b><small>KM REGISTRADOS</small></div><div><b id="rideStat">0</b><small>RODADAS</small></div><div><b>0</b><small>MEDALLAS</small></div></div>
-  <h2>Destinos destacados</h2><div class="destination" data-dest="galeana"><div class="dest-art">⛰️</div><div><b>Galeana</b><small>Laguna de Labradores · Cerro del Potosí</small></div><span>→</span></div>
-  <div class="destination" data-dest="linares"><div class="dest-art">🌄</div><div><b>Linares</b><small>Presa Cerro Prieto y alrededores</small></div><span>→</span></div>
-</section>
-<section id="routes" class="view">
-  <div class="section-head"><p class="eyebrow">DESCUBRE</p><h1>Rutas y mapa</h1><p>Explora destinos y consulta el mapa cuando tengas conexión.</p></div>
-  <div id="map"></div><div class="map-note">Mapa en línea · © OpenStreetMap · OpenFreeMap</div>
-  <div class="route-card"><div><b>Galeana – Laguna de Labradores</b><small>Destino de referencia · Verifica el camino antes de salir.</small></div><button class="outline" id="centerGaleana">VER</button></div>
-  <div class="route-card"><div><b>Importar ruta GPX</b><small>Abre un archivo GPX guardado en tu iPhone.</small></div><button class="outline" id="importGpx">IMPORTAR</button><input id="gpxFile" type="file" accept=".gpx,application/gpx+xml" hidden></div>
-  <p id="gpxMessage" class="hint"></p>
-</section>
-<section id="gps" class="view">
-  <div class="section-head"><p class="eyebrow">TU AVENTURA</p><h1>Grabación GPS</h1><p>Registra tu recorrido y guárdalo en este dispositivo.</p></div>
-  <div class="gps-panel"><div class="gps-ring">GPS</div><div class="metric"><b id="liveKm">0.00</b><small>KILÓMETROS</small></div><div class="metric"><b id="elapsed">00:00</b><small>TIEMPO</small></div><div id="gpsStatus" class="gps-status">Listo para iniciar</div><button id="gpsToggle" class="primary wide">INICIAR RECORRIDO</button><button id="saveGpx" class="outline wide" disabled>GUARDAR / EXPORTAR GPX</button></div>
-  <p class="hint">Mantén esta pantalla abierta durante la grabación. Esta versión web no garantiza seguimiento GPS en segundo plano ni con el iPhone bloqueado.</p>
-</section>
-<section id="challenges" class="view">
-  <div class="section-head"><p class="eyebrow">SUPERA TUS LÍMITES</p><h1>Retos y medallas</h1><p>La base para los desafíos de Moto Trail Nuevo León.</p></div>
-  <div class="challenge"><span>🏁</span><div><b>Conquista Nuevo León</b><small>Visita destinos y municipios del estado.</small><label>PRÓXIMAMENTE</label></div></div>
-  <div class="challenge"><span>📍</span><div><b>Primer recorrido</b><small>Graba tu primera rodada.</small><label>PRÓXIMAMENTE</label></div></div>
-  <div class="challenge"><span>🏅</span><div><b>Ranking de pilotos</b><small>Clasificación y medallas comunitarias.</small><label>PRÓXIMAMENTE</label></div></div>
-</section>
-<section id="community" class="view">
-  <div class="section-head"><p class="eyebrow">LA COMUNIDAD</p><h1>Rodamos juntos</h1><p>Clubes, pilotos y eventos en un mismo lugar.</p></div>
-  <div class="placeholder"><span>🏍️</span><b>Comunidad Moto Trail NL</b><p>Los perfiles, clubes, publicaciones y chat se conectarán en una siguiente etapa.</p></div>
-  <div class="placeholder"><span>📅</span><b>Eventos y rodadas</b><p>Calendario de encuentros, convocatorias y puntos de reunión.</p></div>
-</section>
-<section id="profile" class="view">
-  <div class="section-head"><p class="eyebrow">TU CUENTA</p><h1>Perfil del piloto</h1></div>
-  <div class="profile-card"><div class="avatar">🏍️</div><h2>Piloto invitado</h2><p>Tu información se guarda localmente en esta versión de prueba.</p></div>
-  <div class="route-card"><div><b>Mis recorridos</b><small id="savedCount">0 recorridos guardados</small></div></div>
-  <div class="route-card"><div><b>Membresía Premium</b><small>Funciones avanzadas en desarrollo.</small></div><span class="premium">PREMIUM</span></div>
-</section>
+<section id="home" class="view active"><div class="hero"><p class="eyebrow">RODAMOS JUNTOS</p><h1>Explora Nuevo León.<br><em>Conquista la ruta.</em></h1><p>Tu comunidad, tus recorridos y tus próximos destinos.</p><button class="primary" data-go="routes">EXPLORAR RUTAS <span>→</span></button></div><div class="stats"><div><b id="kmStat">0.0</b><small>KM REGISTRADOS</small></div><div><b id="rideStat">0</b><small>RODADAS</small></div><div><b>0</b><small>MEDALLAS</small></div></div><h2>Destinos destacados</h2><div class="destination" data-dest="galeana"><div class="dest-art">⛰️</div><div><b>Galeana</b><small>Laguna de Labradores · Cerro del Potosí</small></div><span>→</span></div><div class="destination" data-dest="linares"><div class="dest-art">🌄</div><div><b>Linares</b><small>Presa Cerro Prieto y alrededores</small></div><span>→</span></div></section>
+<section id="routes" class="view"><div class="section-head"><p class="eyebrow">DESCUBRE</p><h1>Rutas y mapa</h1><p>Explora destinos y consulta el mapa cuando tengas conexión.</p></div><div id="map"></div><div class="map-note">Mapa en línea · © OpenStreetMap · OpenFreeMap</div><div class="route-card"><div><b>Galeana – Laguna de Labradores</b><small>Destino de referencia · Verifica el camino antes de salir.</small></div><button class="outline" id="centerGaleana">VER</button></div><div class="route-card"><div><b>Importar ruta GPX</b><small>Abre un archivo GPX guardado en tu iPhone.</small></div><button class="outline" id="importGpx">IMPORTAR</button><input id="gpxFile" type="file" accept=".gpx,application/gpx+xml" hidden></div><p id="gpxMessage" class="hint"></p></section>
+<section id="gps" class="view"><div class="section-head"><p class="eyebrow">TU AVENTURA</p><h1>Grabación GPS</h1><p>Registra tu recorrido y guárdalo en este dispositivo.</p></div><div class="gps-panel"><div class="gps-ring">GPS</div><div class="metric"><b id="liveKm">0.00</b><small>KILÓMETROS</small></div><div class="metric"><b id="elapsed">00:00</b><small>TIEMPO</small></div><div id="gpsStatus" class="gps-status">Listo para iniciar</div><button id="gpsToggle" class="primary wide">INICIAR RECORRIDO</button><button id="saveGpx" class="outline wide" disabled>GUARDAR / EXPORTAR GPX</button></div><p class="hint">Mantén esta pantalla abierta durante la grabación. Esta versión web no garantiza seguimiento GPS en segundo plano ni con el iPhone bloqueado.</p></section>
+<section id="challenges" class="view"><div class="section-head"><p class="eyebrow">SUPERA TUS LÍMITES</p><h1>Retos y medallas</h1><p>La base para los desafíos de Moto Trail Nuevo León.</p></div><div class="challenge"><span>🏁</span><div><b>Conquista Nuevo León</b><small>Visita destinos y municipios del estado.</small><label>PRÓXIMAMENTE</label></div></div><div class="challenge"><span>📍</span><div><b>Primer recorrido</b><small>Graba tu primera rodada.</small><label>PRÓXIMAMENTE</label></div></div><div class="challenge"><span>🏅</span><div><b>Ranking de pilotos</b><small>Clasificación y medallas comunitarias.</small><label>PRÓXIMAMENTE</label></div></div></section>
+<section id="community" class="view"><div class="section-head"><p class="eyebrow">LA COMUNIDAD</p><h1>Rodamos juntos</h1><p>Clubes, pilotos y eventos en un mismo lugar.</p></div><div id="eventsList"><div class="placeholder"><span>📅</span><b>Próximos eventos</b><p>Los eventos publicados por Moto Trail NL aparecerán aquí.</p></div></div></section>
+<section id="profile" class="view"><div class="section-head"><p class="eyebrow">TU CUENTA</p><h1>Perfil del piloto</h1></div><div id="authArea"><div class="auth-card"><h2>Crear cuenta de piloto</h2><p>Regístrate para inscribirte a eventos y conservar tu perfil.</p><form id="signupForm" class="form-grid"><label>Nombre completo<input name="full_name" required maxlength="80" autocomplete="name"></label><label>Apodo de piloto<input name="nickname" required maxlength="40"></label><label>Correo electrónico<input name="email" type="email" required autocomplete="email"></label><label>Contraseña<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><label>Ciudad / municipio<input name="city" maxlength="80" placeholder="Ej. Linares, Nuevo León"></label><label>Motocicleta<input name="motorcycle" maxlength="80" placeholder="Marca, modelo y cilindrada"></label><button class="primary wide" type="submit">CREAR CUENTA</button></form><div class="auth-divider">YA TENGO CUENTA</div><form id="loginForm" class="form-grid"><label>Correo electrónico<input name="email" type="email" required autocomplete="email"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><button class="outline wide" type="submit">INICIAR SESIÓN</button></form><p id="authMessage" class="hint" role="status">Configura Supabase para habilitar las cuentas.</p></div></div><div id="signedInArea" hidden><div class="profile-card"><div class="avatar">🏍️</div><h2 id="profileName">Piloto</h2><p id="profileEmail"></p><span id="roleBadge" class="role-badge">PILOTO</span></div><div class="route-card"><div><b>Mis recorridos</b><small id="savedCount">0 recorridos guardados</small></div></div><div id="adminEntry" class="route-card" hidden><div><b>Panel de administración</b><small>Crear y administrar eventos oficiales.</small></div><button class="outline" data-go="admin">ABRIR</button></div><button id="logoutBtn" class="outline wide">CERRAR SESIÓN</button></div><div class="route-card"><div><b>Membresía Premium</b><small>Funciones avanzadas en desarrollo.</small></div><span class="premium">PREMIUM</span></div></section>
+<section id="admin" class="view"><div class="section-head"><p class="eyebrow">ACCESO RESTRINGIDO</p><h1>Administración</h1><p>Solo la cuenta maestra puede publicar eventos oficiales.</p></div><div id="adminDenied" class="placeholder"><span>🔒</span><b>Acceso exclusivo</b><p>Inicia sesión con la cuenta administradora autorizada.</p><button class="outline" data-go="profile">IR A MI CUENTA</button></div><div id="adminPanel" hidden><div class="auth-card"><h2>Crear evento</h2><form id="eventForm" class="form-grid"><label>Nombre del evento<input name="title" required maxlength="100" placeholder="Ej. Rodada a la Laguna de Labradores"></label><label>Tipo de evento<select name="event_type"><option>Rodada</option><option>Rally</option><option>Competencia</option><option>Concentración</option><option>Convivencia</option></select></label><label>Fecha y hora<input name="starts_at" type="datetime-local" required></label><label>Ubicación / punto de reunión<input name="location" required maxlength="160"></label><label>Municipio<input name="municipality" maxlength="80"></label><label>Cupo máximo<input name="capacity" type="number" min="1" placeholder="Sin límite"></label><label>Costo de inscripción (MXN)<input name="price_mxn" type="number" min="0" step="0.01" value="0"></label><label>Enlace de cartel (opcional)<input name="poster_url" type="url" placeholder="https://..."></label><label class="full">Descripción<textarea name="description" rows="4" maxlength="1500" required></textarea></label><button class="primary wide" type="submit">PUBLICAR EVENTO</button></form><p id="eventMessage" class="hint" role="status"></p></div><h2>Eventos publicados</h2><div id="adminEvents"></div></div></section>
 </main>
-<nav class="bottom">
-<button class="nav active" data-tab="home"><span>⌂</span>Inicio</button>
-<button class="nav" data-tab="routes"><span>⌖</span>Rutas</button>
-<button class="nav" data-tab="gps"><span>◉</span>GPS</button>
-<button class="nav" data-tab="challenges"><span>♜</span>Retos</button>
-<button class="nav" data-tab="community"><span>♧</span>Comunidad</button>
-<button class="nav" data-tab="profile"><span>☻</span>Perfil</button>
-</nav>
-<script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script><script src="./app.js"></script>
+<nav class="bottom"><button class="nav active" data-tab="home"><span>⌂</span>Inicio</button><button class="nav" data-tab="routes"><span>⌖</span>Rutas</button><button class="nav" data-tab="gps"><span>◉</span>GPS</button><button class="nav" data-tab="challenges"><span>♜</span>Retos</button><button class="nav" data-tab="community"><span>♧</span>Eventos</button><button class="nav" data-tab="profile"><span>☻</span>Perfil</button></nav>
+<script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script><script type="module" src="./app.js"></script>
 </body></html>
